@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fondo Solidario Familiar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login-page" class="page active">
+  <div class="login-bg">
+    <div class="login-stars"></div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo-emblem">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+              <polygon points="40,5 75,25 75,55 40,75 5,55 5,25" fill="#C0282D" stroke="#fff" stroke-width="2"/>
+              <polygon points="40,14 67,29 67,51 40,66 13,51 13,29" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+              <text x="40" y="32" text-anchor="middle" fill="white" font-size="9" font-family="Lato" font-weight="700" letter-spacing="1">FONDO</text>
+              <text x="40" y="43" text-anchor="middle" fill="white" font-size="7" font-family="Lato" font-weight="400" letter-spacing="0.5">SOLIDARIO</text>
+              <text x="40" y="54" text-anchor="middle" fill="white" font-size="7" font-family="Lato" font-weight="400" letter-spacing="0.5">FAMILIAR</text>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>Fondo Solidario Familiar</h1>
+            <p>Junta Directiva — Sistema de Gestión</p>
+          </div>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Usuario</label>
+            <input type="text" id="login-user" placeholder="Ingrese su usuario" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <div class="input-pass">
+              <input type="password" id="login-pass" placeholder="Ingrese su contraseña" autocomplete="current-password" required>
+              <span onclick="togglePass()" class="eye-icon">👁</span>
+            </div>
+          </div>
+          <div id="login-error" class="login-error" style="display:none"></div>
+          <button type="submit" class="btn-login">Ingresar al Sistema</button>
+        </form>
+        <p class="login-footer">Sistema seguro — Fondo Solidario Familiar © 2025</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-page" class="page">
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+          <polygon points="25,3 47,14 47,36 25,47 3,36 3,14" fill="#C0282D" stroke="#fff" stroke-width="1.5"/>
+          <text x="25" y="21" text-anchor="middle" fill="white" font-size="5.5" font-family="Lato" font-weight="700">FSF</text>
+          <text x="25" y="30" text-anchor="middle" fill="white" font-size="4" font-family="Lato">FONDO</text>
+          <text x="25" y="38" text-anchor="middle" fill="white" font-size="3.5" font-family="Lato">SOLIDARIO</text>
+        </svg>
+        <span>FSF</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showSection('dashboard', this)">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('aportes', this)">
+        <span class="nav-icon">💰</span><span>Aportes Mensuales</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('onces', this)">
+        <span class="nav-icon">☕</span><span>Pago de Onces</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('prestamos', this)">
+        <span class="nav-icon">🏦</span><span>Préstamos</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('pagos', this)">
+        <span class="nav-icon">📝</span><span>Pagos de Cuotas</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('ahorros', this)">
+        <span class="nav-icon">📈</span><span>Ahorro Consolidado</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('miembros', this)">
+        <span class="nav-icon">👥</span><span>Miembros</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('reportes', this)">
+        <span class="nav-icon">📋</span><span>Reportes</span>
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebar-avatar">KR</div>
+      <div class="user-info">
+        <span id="sidebar-name">Karina Rincón</span>
+        <span id="sidebar-role">Secretaria</span>
+      </div>
+      <button onclick="logout()" class="btn-logout" title="Cerrar sesión">⏏</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbar-date"></span>
+        <div class="topbar-user">
+          <span id="topbar-username">Karina Rincón</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="section active">
+      <div class="section-header">
+        <h2>Panel Principal</h2>
+        <p>Resumen financiero del Fondo Solidario Familiar</p>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header"><h3>Estado de Aportes — Mes Actual</h3></div>
+          <div id="aportes-status" class="card-body"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Préstamos Activos</h3></div>
+          <div id="loans-status" class="card-body"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-header"><h3>Historial de Movimientos Recientes</h3></div>
+        <div id="recent-movements" class="card-body"></div>
+      </div>
+    </section>
+
+    <!-- APORTES -->
+    <section id="sec-aportes" class="section">
+      <div class="section-header">
+        <h2>Aportes Mensuales</h2>
+        <p>Registro y control de aportes de cada miembro</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group">
+          <label>Año</label>
+          <select id="fil-aporte-year" onchange="renderAportes()"></select>
+          <label>Mes</label>
+          <select id="fil-aporte-mes" onchange="renderAportes()">
+            <option value="">Todos</option>
+            <option>Enero</option><option>Febrero</option><option>Marzo</option>
+            <option>Abril</option><option>Mayo</option><option>Junio</option>
+            <option>Julio</option><option>Agosto</option><option>Septiembre</option>
+            <option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="openModal('modal-aporte')">+ Registrar Aporte</button>
+      </div>
+      <div id="table-aportes" class="table-container"></div>
+    </section>
+
+    <!-- ONCES -->
+    <section id="sec-onces" class="section">
+      <div class="section-header">
+        <h2>Pago de Onces</h2>
+        <p>Control de pagos de onces mensuales por miembro</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group">
+          <label>Año</label>
+          <select id="fil-once-year" onchange="renderOnces()"></select>
+          <label>Mes</label>
+          <select id="fil-once-mes" onchange="renderOnces()">
+            <option value="">Todos</option>
+            <option>Enero</option><option>Febrero</option><option>Marzo</option>
+            <option>Abril</option><option>Mayo</option><option>Junio</option>
+            <option>Julio</option><option>Agosto</option><option>Septiembre</option>
+            <option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="openModal('modal-once')">+ Registrar Pago de Onces</button>
+      </div>
+      <div id="table-onces" class="table-container"></div>
+    </section>
+
+    <!-- PRÉSTAMOS -->
+    <section id="sec-prestamos" class="section">
+      <div class="section-header">
+        <h2>Préstamos</h2>
+        <p>Gestión de préstamos y créditos del fondo</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group">
+          <label>Estado</label>
+          <select id="fil-prestamo-estado" onchange="renderPrestamos()">
+            <option value="">Todos</option>
+            <option value="activo">Activos</option>
+            <option value="pagado">Pagados</option>
+          </select>
+          <label>Miembro</label>
+          <select id="fil-prestamo-miembro" onchange="renderPrestamos()">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="openModal('modal-prestamo')">+ Nuevo Préstamo</button>
+      </div>
+      <div id="table-prestamos" class="table-container"></div>
+    </section>
+
+    <!-- PAGOS DE CUOTAS -->
+    <section id="sec-pagos" class="section">
+      <div class="section-header">
+        <h2>Pagos de Cuotas</h2>
+        <p>Registro de pagos de intereses y abonos a capital</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group">
+          <label>Préstamo</label>
+          <select id="fil-pago-prestamo" onchange="renderPagos()">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="openModal('modal-pago')">+ Registrar Pago</button>
+      </div>
+      <div id="table-pagos" class="table-container"></div>
+    </section>
+
+    <!-- AHORRO CONSOLIDADO -->
+    <section id="sec-ahorros" class="section">
+      <div class="section-header">
+        <h2>Ahorro Consolidado</h2>
+        <p>Consolidado de ahorros acumulados (proyección 4 años)</p>
+      </div>
+      <div id="ahorro-cards" class="stats-grid"></div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-header">
+          <h3>Tabla de Ahorro por Miembro y Año</h3>
+        </div>
+        <div id="table-ahorros" class="card-body"></div>
+      </div>
+    </section>
+
+    <!-- MIEMBROS -->
+    <section id="sec-miembros" class="section">
+      <div class="section-header">
+        <h2>Miembros</h2>
+        <p>Junta Directiva del Fondo Solidario Familiar</p>
+      </div>
+      <div id="miembros-cards" class="members-grid"></div>
+    </section>
+
+    <!-- REPORTES -->
+    <section id="sec-reportes" class="section">
+      <div class="section-header">
+        <h2>Reportes</h2>
+        <p>Informes financieros del fondo</p>
+      </div>
+      <div class="reports-grid">
+        <div class="report-card" onclick="printReport('aportes')">
+          <div class="report-icon">📊</div>
+          <h3>Reporte de Aportes</h3>
+          <p>Historial completo de aportes por miembro y mes</p>
+          <span class="btn-report">Generar Reporte</span>
+        </div>
+        <div class="report-card" onclick="printReport('prestamos')">
+          <div class="report-icon">🏦</div>
+          <h3>Reporte de Préstamos</h3>
+          <p>Estado de todos los préstamos activos y pagados</p>
+          <span class="btn-report">Generar Reporte</span>
+        </div>
+        <div class="report-card" onclick="printReport('ahorros')">
+          <div class="report-icon">📈</div>
+          <h3>Ahorro Consolidado</h3>
+          <p>Proyección de ahorros a 4 años por miembro</p>
+          <span class="btn-report">Generar Reporte</span>
+        </div>
+        <div class="report-card" onclick="printReport('financiero')">
+          <div class="report-icon">📋</div>
+          <h3>Informe Financiero General</h3>
+          <p>Resumen completo de ingresos, egresos y saldos</p>
+          <span class="btn-report">Generar Reporte</span>
+        </div>
+      </div>
+      <div id="report-output" style="margin-top:2rem"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ============== MODALS ============== -->
+
+<!-- Modal Aporte -->
+<div id="modal-aporte" class="modal-overlay" onclick="closeModalOut(event,'modal-aporte')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Aporte Mensual</h3>
+      <button onclick="closeModal('modal-aporte')" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Miembro</label>
+          <select id="ap-miembro"></select>
+        </div>
+        <div class="form-group">
+          <label>Mes</label>
+          <select id="ap-mes">
+            <option>Enero</option><option>Febrero</option><option>Marzo</option>
+            <option>Abril</option><option>Mayo</option><option>Junio</option>
+            <option>Julio</option><option>Agosto</option><option>Septiembre</option>
+            <option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Año</label>
+          <input type="number" id="ap-año" value="2025" min="2020" max="2035">
+        </div>
+        <div class="form-group">
+          <label>Valor ($)</label>
+          <input type="number" id="ap-valor" placeholder="50000" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observación</label>
+        <input type="text" id="ap-obs" placeholder="Opcional">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('modal-aporte')" class="btn-secondary">Cancelar</button>
+      <button onclick="saveAporte()" class="btn-primary">Guardar Aporte</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Onces -->
+<div id="modal-once" class="modal-overlay" onclick="closeModalOut(event,'modal-once')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Pago de Onces</h3>
+      <button onclick="closeModal('modal-once')" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Miembro</label>
+          <select id="oc-miembro"></select>
+        </div>
+        <div class="form-group">
+          <label>Mes</label>
+          <select id="oc-mes">
+            <option>Enero</option><option>Febrero</option><option>Marzo</option>
+            <option>Abril</option><option>Mayo</option><option>Junio</option>
+            <option>Julio</option><option>Agosto</option><option>Septiembre</option>
+            <option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Año</label>
+          <input type="number" id="oc-año" value="2025" min="2020" max="2035">
+        </div>
+        <div class="form-group">
+          <label>Valor ($)</label>
+          <input type="number" id="oc-valor" placeholder="10000" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observación</label>
+        <input type="text" id="oc-obs" placeholder="Opcional">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('modal-once')" class="btn-secondary">Cancelar</button>
+      <button onclick="saveOnce()" class="btn-primary">Guardar Pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Préstamo -->
+<div id="modal-prestamo" class="modal-overlay" onclick="closeModalOut(event,'modal-prestamo')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Nuevo Préstamo</h3>
+      <button onclick="closeModal('modal-prestamo')" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Miembro Beneficiario</label>
+          <select id="pr-miembro"></select>
+        </div>
+        <div class="form-group">
+          <label>Fecha del Préstamo</label>
+          <input type="date" id="pr-fecha">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Monto del Préstamo ($)</label>
+          <input type="number" id="pr-monto" placeholder="500000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Tasa de Interés Mensual (%)</label>
+          <input type="number" id="pr-tasa" placeholder="2" min="0" max="100" step="0.5">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Número de Cuotas</label>
+          <input type="number" id="pr-cuotas" placeholder="12" min="1">
+        </div>
+        <div class="form-group">
+          <label>Estado</label>
+          <select id="pr-estado">
+            <option value="activo">Activo</option>
+            <option value="pagado">Pagado</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observación</label>
+        <input type="text" id="pr-obs" placeholder="Destino del préstamo u observaciones">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('modal-prestamo')" class="btn-secondary">Cancelar</button>
+      <button onclick="savePrestamo()" class="btn-primary">Registrar Préstamo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pago Cuota -->
+<div id="modal-pago" class="modal-overlay" onclick="closeModalOut(event,'modal-pago')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Pago de Cuota</h3>
+      <button onclick="closeModal('modal-pago')" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Préstamo</label>
+          <select id="pg-prestamo" onchange="updatePagoInfo()"></select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de Pago</label>
+          <input type="date" id="pg-fecha">
+        </div>
+      </div>
+      <div id="pg-info" class="info-box" style="display:none"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Abono a Capital ($)</label>
+          <input type="number" id="pg-capital" placeholder="0" min="0" oninput="updateTotalPago()">
+        </div>
+        <div class="form-group">
+          <label>Pago de Intereses ($)</label>
+          <input type="number" id="pg-interes" placeholder="0" min="0" oninput="updateTotalPago()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Total Pago ($)</label>
+        <input type="number" id="pg-total" readonly style="background:#f5f5f5">
+      </div>
+      <div class="form-group">
+        <label>Observación</label>
+        <input type="text" id="pg-obs" placeholder="Número de cuota u observaciones">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal('modal-pago')" class="btn-secondary">Cancelar</button>
+      <button onclick="savePago()" class="btn-primary">Registrar Pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
